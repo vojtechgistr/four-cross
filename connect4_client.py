@@ -112,24 +112,22 @@ class Connect4Client:
     
     def get_char(self) -> str:
         try:
-            # Use a blocking approach that doesn't change terminal modes
-            # This waits for actual input instead of polling
             if sys.stdin.isatty():
-                # Read a full line and take first character
-                # This avoids terminal mode changes while still being responsive
-                line = sys.stdin.readline().strip()
-                if line:
-                    return line[0]
-                return ''  # Empty line
+                fd = sys.stdin.fileno()
+                old_attrs = termios.tcgetattr(fd)
+                try:
+                    tty.setcbreak(fd)
+                    ch = os.read(fd, 1)
+                    return ch.decode(errors='ignore') if ch else ''
+                finally:
+                    termios.tcsetattr(fd, termios.TCSADRAIN, old_attrs)
             else:
-                # Fallback for non-interactive input (pipes, redirects, etc.)
-                line = sys.stdin.readline().strip()
-                return line[0] if line else ''
+                line = sys.stdin.readline()
+                return line[:1]
         except:
-            # Final fallback
             try:
-                line = sys.stdin.readline().strip()
-                return line[0] if line else ''
+                line = sys.stdin.readline()
+                return line[:1]
             except:
                 return ''
     

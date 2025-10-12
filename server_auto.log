@@ -31,8 +31,9 @@ Traceback (most recent call last):
     raise self.protocol.handshake_exc
 websockets.exceptions.InvalidMessage: did not receive a valid HTTP request
 INFO:websockets.server:connection open
-INFO:__main__:New client connected: f12d4020-e3c1-4786-b67c-33adadd10f15
-INFO:__main__:Created room: 20e90b00
+INFO:__main__:New client connected: a6a36bf5-b742-4702-94ed-231b991de4f8
+INFO:__main__:Created room: e57f8d35
+INFO:__main__:Removed empty room: e57f8d35
 ERROR:websockets.server:opening handshake failed
 Traceback (most recent call last):
   File "/home/bert/Documents/dev/four-cross/connect4_env/lib/python3.12/site-packages/websockets/http11.py", line 138, in parse
@@ -64,6 +65,8 @@ Traceback (most recent call last):
     raise self.protocol.handshake_exc
 websockets.exceptions.InvalidMessage: did not receive a valid HTTP request
 INFO:websockets.server:connection open
-INFO:__main__:New client connected: b0204bc1-3906-4a96-ab42-9308df8b4f3e
-INFO:__main__:Created room: d91fdc80
-INFO:__main__:Removed empty room: d91fdc80
+INFO:__main__:New client connected: 37e7686b-0710-49b1-803b-527a08de8863
+INFO:__main__:Created room: d23c837b
+INFO:websockets.server:server closing
+INFO:websockets.server:server closed
+INFO:__main__:Server shutting down...
