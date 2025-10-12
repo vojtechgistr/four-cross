@@ -256,6 +256,8 @@ class Connect4Server:
             if room.game.is_game_over():
                 winner = room.game.get_winner()
                 move_data["winner"] = winner.name.lower() if winner else "draw"
+                if winner is not None:
+                    move_data["winning_positions"] = room.game.get_winning_positions()
             
             await room.broadcast_to_players(move_data)
             
@@ -284,6 +286,8 @@ class Connect4Server:
             if room.game.is_game_over():
                 winner = room.game.get_winner()
                 move_data["winner"] = winner.name.lower() if winner else "draw"
+                if winner is not None:
+                    move_data["winning_positions"] = room.game.get_winning_positions()
             
             await room.broadcast_to_players(move_data)
     

@@ -42,6 +42,7 @@ class Connect4Client:
         self.game_active = False
         self.running = True
         self.displaying_room = False
+        self.winning_positions: list[tuple[int, int]] = []
         
         # Don't mess with terminal settings - causes display issues
         try:
@@ -160,14 +161,22 @@ class Connect4Client:
         os.system('echo "  1   2   3   4   5   6   7"')
         os.system('echo "+-------------------------------+"')
         
+        win_set = set(tuple(pos) for pos in self.winning_positions)
         for row in range(6):
             line = "|"
             for col in range(7):
                 cell = self.board[row][col]
+                is_win = (row, col) in win_set
                 if cell == 1:
-                    piece = f" {Colors.RED}●{Colors.END} "
+                    if is_win:
+                        piece = f" {Colors.BG_WHITE}{Colors.BOLD}{Colors.RED}●{Colors.END} "
+                    else:
+                        piece = f" {Colors.RED}●{Colors.END} "
                 elif cell == 2:
-                    piece = f" {Colors.YELLOW}●{Colors.END} "
+                    if is_win:
+                        piece = f" {Colors.BG_WHITE}{Colors.BOLD}{Colors.YELLOW}●{Colors.END} "
+                    else:
+                        piece = f" {Colors.YELLOW}●{Colors.END} "
                 else:
                     piece = " · "
                 line += f"{piece}|"
@@ -356,6 +365,7 @@ class Connect4Client:
             self.players = data.get("players", {})
             self.current_player = data.get("current_player")
             self.board = data.get("board", self.board)
+            self.winning_positions = []
             self.game_active = True
             self.display_game()
             
@@ -365,6 +375,7 @@ class Connect4Client:
             
             if data.get("game_over"):
                 winner = data.get("winner")
+                self.winning_positions = data.get("winning_positions", []) if winner != "draw" else []
                 self.display_game()
                 if winner == "draw":
                     self.show_draw_screen()
@@ -491,14 +502,7 @@ class Connect4Client:
         self.get_char()
     
     async def create_room_flow(self):
-        # Use regular input for name (needs typing)
         player_name = input("\nEnter your name: ") or "Player"
-        
-        # Auto-start server if needed
-        if not self.start_server_if_needed():
-            os.system('echo "Could not start server. Please start it manually."')
-            input("Press Enter to continue...")
-            return
         
         if not await self.connect_to_server():
             input("Press Enter to continue...")
@@ -509,7 +513,6 @@ class Connect4Client:
             "player_name": player_name
         })
         
-        # Show waiting message without clear screen to avoid double clearing
         os.system('echo ""')
         os.system('echo "CONNECT 4 - ONLINE MULTIPLAYER"')
         os.system('echo "Play with friends in real-time!"')
@@ -517,7 +520,6 @@ class Connect4Client:
         os.system('echo "Creating room..."')
         os.system('echo "Please wait..."')
         
-        # Start the game loop - room_created message will update display
         await self.game_loop()
     
     async def join_room_flow(self):
@@ -539,42 +541,74 @@ class Connect4Client:
     async def ai_game_flow(self):
         player_name = input("\nEnter your name: ") or "Player"
         
-        difficulty_menu = """
-Choose AI difficulty:
-1. Easy (depth 2)
-2. Medium (depth 4)  
-3. Hard (depth 6)
-
-Choice (1-3): """
-        
-        choice = input(difficulty_menu)
+        os.system('echo ""')
+        os.system('echo "Choose AI difficulty:"')
+        os.system('echo "1. Easy (depth 2)"')
+        os.system('echo "2. Medium (depth 4)"')
+        os.system('echo "3. Hard (depth 6)"')
+        choice = self.get_immediate_input("Choice (1-3): ")
         difficulty_map = {'1': 2, '2': 4, '3': 6}
         difficulty = difficulty_map.get(choice, 4)
         
-        # Auto-start server if needed
-        if not self.start_server_if_needed():
-            os.system('echo "Could not start server. Please start it manually."')
-            input("Press Enter to continue...")
-            return
+        await self.local_ai_game(player_name, difficulty)
+    
+    async def local_ai_game(self, player_name: str, difficulty: int):
+        from connect4_game import Connect4Game, Connect4AI, Player
         
-        if not await self.connect_to_server():
-            input("Press Enter to continue...")
-            return
+        game = Connect4Game()
+        ai = Connect4AI(difficulty)
         
-        await self.send_message({
-            "type": "create_room",
-            "player_name": player_name
-        })
+        self.player_color = "red"
+        self.game_active = True
+        self.board = game.get_board_state()
+        self.current_player = "human"
+        self.winning_positions = []
         
-        await asyncio.sleep(0.5)
+        while not game.is_game_over():
+            self.display_game()
+            
+            if self.current_player == "human":
+                try:
+                    char = await asyncio.get_event_loop().run_in_executor(None, self.get_char)
+                    
+                    if char.lower() == 'q':
+                        os.system(f'echo "\n{Colors.RED}>>> Abandoning ship! Returning to main menu...{Colors.END}"')
+                        await asyncio.sleep(1)
+                        break
+                    
+                    if char.isdigit() and '1' <= char <= '7':
+                        column = int(char) - 1
+                        if game.make_move(column):
+                            self.board = game.get_board_state()
+                            if not game.is_game_over():
+                                self.current_player = "ai"
+                except:
+                    break
+            else:
+                await asyncio.sleep(1)
+                ai_col = ai.get_best_move(game, Player.YELLOW)
+                if game.make_move(ai_col):
+                    self.board = game.get_board_state()
+                    if not game.is_game_over():
+                        self.current_player = "human"
         
-        await self.send_message({
-            "type": "add_ai",
-            "ai_name": "AI Opponent",
-            "difficulty": difficulty
-        })
+        if game.is_game_over():
+            winner = game.get_winner()
+            if winner:
+                self.winning_positions = game.get_winning_positions()
+            self.display_game()
+            
+            if winner is None:
+                self.show_draw_screen()
+            elif winner.name.lower() == "red":
+                self.show_win_screen()
+            else:
+                self.show_loss_screen()
+            
+            os.system(f'echo "{Colors.WHITE}Press any key to continue...{Colors.END}"')
+            self.get_char()
         
-        await self.game_loop()
+        self.game_active = False
     
     async def game_loop(self):
         try:
@@ -615,15 +649,22 @@ Choice (1-3): """
 def main():
     os.system('echo "Welcome to Connect 4 Online!"')
     
-    host = input("Enter server host (press Enter for localhost): ").strip()
-    if not host:
-        host = "localhost"
-    
-    port_input = input("Enter server port (press Enter for 8765): ").strip()
+    default_host = os.environ.get("C4_HOST", "localhost").strip()
+    default_port_str = os.environ.get("C4_PORT", "8765").strip()
     try:
-        port = int(port_input) if port_input else 8765
+        default_port = int(default_port_str)
     except ValueError:
-        port = 8765
+        default_port = 8765
+    
+    host = input(f"Enter server host (press Enter for {default_host}): ").strip()
+    if not host:
+        host = default_host
+    
+    port_input = input(f"Enter server port (press Enter for {default_port}): ").strip()
+    try:
+        port = int(port_input) if port_input else default_port
+    except ValueError:
+        port = default_port
     
     client = Connect4Client(host, port)
     try:

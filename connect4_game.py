@@ -21,18 +21,21 @@ class Connect4Game:
         self.current_player = Player.RED
         self.game_result = GameResult.ONGOING
         self.move_count = 0
+        self.winning_positions: List[Tuple[int, int]] = []
     
     def make_move(self, col: int) -> bool:
         if not self.is_valid_move(col):
             return False
         
+        placed_row = None
         for row in range(self.rows - 1, -1, -1):
             if self.board[row][col] == 0:
                 self.board[row][col] = self.current_player.value
                 self.move_count += 1
+                placed_row = row
                 break
         
-        if self.check_win(col):
+        if self.check_win(col, placed_row):
             self.game_result = GameResult.RED_WINS if self.current_player == Player.RED else GameResult.YELLOW_WINS
         elif self.move_count == self.rows * self.cols:
             self.game_result = GameResult.DRAW
@@ -49,41 +52,51 @@ class Connect4Game:
     def get_valid_moves(self) -> List[int]:
         return [col for col in range(self.cols) if self.is_valid_move(col)]
     
-    def check_win(self, last_col: int) -> bool:
-        last_row = None
-        for row in range(self.rows):
-            if self.board[row][last_col] == self.current_player.value:
-                last_row = row
-                break
+    def check_win(self, last_col: int, last_row: Optional[int] = None) -> bool:
+        if last_row is None:
+            for row in range(self.rows - 1, -1, -1):
+                if self.board[row][last_col] == self.current_player.value:
+                    last_row = row
+                    break
         
         if last_row is None:
             return False
         
         directions = [
-            (0, 1),   # horizontal
-            (1, 0),   # vertical
-            (1, 1),   # diagonal /
-            (1, -1)   # diagonal \
+            (0, 1),
+            (1, 0),
+            (1, 1),
+            (1, -1)
         ]
         
         for dr, dc in directions:
-            count = 1
-            
+            positions = [(last_row, last_col)]
             for direction in [1, -1]:
                 r, c = last_row + direction * dr, last_col + direction * dc
                 while (0 <= r < self.rows and 0 <= c < self.cols and 
                        self.board[r][c] == self.current_player.value):
-                    count += 1
+                    if direction == 1:
+                        positions.append((r, c))
+                    else:
+                        positions.insert(0, (r, c))
                     r += direction * dr
                     c += direction * dc
             
-            if count >= 4:
+            if len(positions) >= 4:
+                idx = positions.index((last_row, last_col))
+                start = max(0, min(idx, len(positions) - 4))
+                if idx > start + 3:
+                    start = idx - 3
+                self.winning_positions = positions[start:start+4]
                 return True
         
         return False
     
     def get_board_state(self) -> List[List[int]]:
         return copy.deepcopy(self.board)
+    
+    def get_winning_positions(self) -> List[Tuple[int, int]]:
+        return copy.deepcopy(self.winning_positions)
     
     def is_game_over(self) -> bool:
         return self.game_result != GameResult.ONGOING
@@ -100,6 +113,7 @@ class Connect4Game:
         self.current_player = Player.RED
         self.game_result = GameResult.ONGOING
         self.move_count = 0
+        self.winning_positions = []
 
 class Connect4AI:
     def __init__(self, difficulty_depth: int = 4):
