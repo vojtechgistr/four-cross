@@ -1,0 +1,23 @@
+INFO:__main__:Starting Connect 4 server on 0.0.0.0:8765
+INFO:websockets.server:server listening on 0.0.0.0:8765
+INFO:websockets.server:connection open
+INFO:__main__:New client connected: 717cfa19-1947-400e-ad80-786a2ecfa363
+INFO:__main__:Created room: e178f7c4
+INFO:__main__:Removed empty room: e178f7c4
+INFO:websockets.server:connection open
+INFO:__main__:New client connected: 18751a3e-7476-498d-9953-7fe206f4710d
+INFO:websockets.server:connection open
+INFO:__main__:New client connected: 5dd1318c-99bd-4990-b4a2-b2a4af2d6343
+INFO:__main__:Created room: e257f375
+INFO:__main__:Removed empty room: e257f375
+INFO:websockets.server:connection open
+INFO:__main__:New client connected: fa1729b5-ab14-4b84-aa43-2e518cb28ec2
+INFO:__main__:Created room: d8f79e26
+INFO:websockets.server:connection open
+INFO:__main__:New client connected: e8cfb8a7-9460-49bf-afb9-afc89882d94f
+INFO:__main__:Created room: 75bd4e88
+INFO:__main__:Removed empty room: 75bd4e88
+INFO:websockets.server:connection open
+INFO:__main__:New client connected: 0129cff9-9908-419f-a5a2-2ab7f8ebc2b4
+INFO:__main__:Created room: ba5b2669
+INFO:__main__:Removed empty room: ba5b2669

@@ -1,0 +1,26 @@
+INFO:__main__:Starting Connect 4 server on 0.0.0.0:8765
+Traceback (most recent call last):
+  File "/home/bert/Documents/dev/four-cross/connect4_server.py", line 316, in <module>
+    main()
+  File "/home/bert/Documents/dev/four-cross/connect4_server.py", line 311, in main
+    asyncio.run(server.start_server())
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/bert/Documents/dev/four-cross/connect4_server.py", line 305, in start_server
+    async with websockets.serve(self.handle_client, self.host, self.port):
+  File "/home/bert/Documents/dev/four-cross/connect4_env/lib/python3.12/site-packages/websockets/asyncio/server.py", line 813, in __aenter__
+    return await self
+           ^^^^^^^^^^
+  File "/home/bert/Documents/dev/four-cross/connect4_env/lib/python3.12/site-packages/websockets/asyncio/server.py", line 831, in __await_impl__
+    server = await self.create_server
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1572, in create_server
+    raise OSError(err.errno, msg) from None
+OSError: [Errno 98] error while attempting to bind on address ('0.0.0.0', 8765): address already in use

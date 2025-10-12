@@ -1,0 +1,461 @@
+Incremental Shift Analysis Log
+==================================================
+
+Full captured output:
+Welcome to Connect 4 Online!
+Enter server host (press Enter for localhost): 
+Enter server port (press Enter for 8765): 
+[H[2J[3J[96m
+
+   _____ _____ _   _ _   _ _____ _____ _____   _  _  
+  /  __ \  _  | \ | | \ | |  ___/  __ \_   _| | || | 
+  | /  \/ | | |  \| |  \| | |__ | /  \/ | |   | || |_
+  | |   | | | | . ` | . ` |  __|| |     | |   |__   _|
+  | \__/\ \_/ / |\  | |\  | |___| \__/\_| |_    | | 
+   \____/ \___/\_| \_/\_| \_/\____/ \____/\___/    |_| 
+[0m
+[92m
+        .:*~*:._.:*~*:._.:*~*:._.:*~*:.
+     [ Multiplayer Mayhem Since 1974! ]
+        `*~*`.*~*`.*~*`.*~*`.*~*`
+[0m
+
+[96m
+  .----------------------------------------.
+  |    [ MAIN TERMINAL - SELECT OPTION ]   |
+  +========================================+
+  |                                        |
+  |  1. Spawn New Battle Arena             |
+  |  2. Hack Into Friend's Game            |
+  |  3. Challenge the Machine Overlord     |
+  |  4. Access Ancient Wisdom Files        |
+  |  5. Escape to DOS                      |
+  |                                        |
+  | [ Press key - No ENTER needed, n00b ] |
+  ---------------------------------------- [0m
+
+  [1m> Choose (1-5): [0m
+
+Enter your name: TestPlayer1
+[H[2J[3JCONNECT 4 - ONLINE MULTIPLAYER
+Play with friends in real-time!
+
+Creating room...
+Please wait...
+[H[2J[3J[96m
+
+  .==========================================
+  |        *** BATTLE ARENA DEPLOYED ***    |
+  |         (Now with 73% more fun!)        |
+  +==========================================+
+  |                                          |
+  |        >>> ROOM SPAWNED! <<<            |
+  |      Secret Code: d13c1199              |
+  |                                          |
+  |  You are: [91m●[0m[96m (RED) (Hot like fire!)      |
+  |                                          |
+  |  Slide this code to your friends like   |
+  |  you're dealing cards in Vegas!         |
+  |                                          |
+  |   Waiting for brave soul to challenge   |
+  |   your Connect 4 supremacy...            |
+  |                                          |
+  |        Press 'q' to abandon ship         |
+  |                                          |
+  ========================================== [0m
+
+
+[91m>>> Abandoning ship! Returning to main menu...[0m
+[H[2J[3J[96m
+
+   _____ _____ _   _ _   _ _____ _____ _____   _  _  
+  /  __ \  _  | \ | | \ | |  ___/  __ \_   _| | || | 
+  | /  \/ | | |  \| |  \| | |__ | /  \/ | |   | || |_
+  | |   | | | | . ` | . ` |  __|| |     | |   |__   _|
+  | \__/\ \_/ / |\  | |\  | |___| \__/\_| |_    | | 
+   \____/ \___/\_| \_/\_| \_/\____/ \____/\___/    |_| 
+[0m
+[92m
+        .:*~*:._.:*~*:._.:*~*:._.:*~*:.
+     [ Multiplayer Mayhem Since 1974! ]
+        `*~*`.*~*`.*~*`.*~*`.*~*`
+[0m
+
+[96m
+  .----------------------------------------.
+  |    [ MAIN TERMINAL - SELECT OPTION ]   |
+  +========================================+
+  |                                        |
+  |  1. Spawn New Battle Arena             |
+  |  2. Hack Into Friend's Game            |
+  |  3. Challenge the Machine Overlord     |
+  |  4. Access Ancient Wisdom Files        |
+  |  5. Escape to DOS                      |
+  |                                        |
+  | [ Press key - No ENTER needed, n00b ] |
+  ---------------------------------------- [0m
+
+  [1m> Choose (1-5): [0m
+
+Enter your name: TestPlayer2
+[H[2J[3JCONNECT 4 - ONLINE MULTIPLAYER
+Play with friends in real-time!
+
+Creating room...
+Please wait...
+[H[2J[3J[96m
+
+  .==========================================
+  |        *** BATTLE ARENA DEPLOYED ***    |
+  |         (Now with 73% more fun!)        |
+  +==========================================+
+  |                                          |
+  |        >>> ROOM SPAWNED! <<<            |
+  |      Secret Code: e816670c              |
+  |                                          |
+  |  You are: [91m●[0m[96m (RED) (Hot like fire!)      |
+  |                                          |
+  |  Slide this code to your friends like   |
+  |  you're dealing cards in Vegas!         |
+  |                                          |
+  |   Waiting for brave soul to challenge   |
+  |   your Connect 4 supremacy...            |
+  |                                          |
+  |        Press 'q' to abandon ship         |
+  |                                          |
+  ========================================== [0m
+
+
+[91m>>> Abandoning ship! Returning to main menu...[0m
+[H[2J[3J[96m
+
+   _____ _____ _   _ _   _ _____ _____ _____   _  _  
+  /  __ \  _  | \ | | \ | |  ___/  __ \_   _| | || | 
+  | /  \/ | | |  \| |  \| | |__ | /  \/ | |   | || |_
+  | |   | | | | . ` | . ` |  __|| |     | |   |__   _|
+  | \__/\ \_/ / |\  | |\  | |___| \__/\_| |_    | | 
+   \____/ \___/\_| \_/\_| \_/\____/ \____/\___/    |_| 
+[0m
+[92m
+        .:*~*:._.:*~*:._.:*~*:._.:*~*:.
+     [ Multiplayer Mayhem Since 1974! ]
+        `*~*`.*~*`.*~*`.*~*`.*~*`
+[0m
+
+[96m
+  .----------------------------------------.
+  |    [ MAIN TERMINAL - SELECT OPTION ]   |
+  +========================================+
+  |                                        |
+  |  1. Spawn New Battle Arena             |
+  |  2. Hack Into Friend's Game            |
+  |  3. Challenge the Machine Overlord     |
+  |  4. Access Ancient Wisdom Files        |
+  |  5. Escape to DOS                      |
+  |                                        |
+  | [ Press key - No ENTER needed, n00b ] |
+  ---------------------------------------- [0m
+
+  [1m> Choose (1-5): [0m
+
+Enter your name: TestPlayer3
+[H[2J[3JCONNECT 4 - ONLINE MULTIPLAYER
+Play with friends in real-time!
+
+Creating room...
+Please wait...
+[H[2J[3J[96m
+
+  .==========================================
+  |        *** BATTLE ARENA DEPLOYED ***    |
+  |         (Now with 73% more fun!)        |
+  +==========================================+
+  |                                          |
+  |        >>> ROOM SPAWNED! <<<            |
+  |      Secret Code: a5fddddd              |
+  |                                          |
+  |  You are: [91m●[0m[96m (RED) (Hot like fire!)      |
+  |                                          |
+  |  Slide this code to your friends like   |
+  |  you're dealing cards in Vegas!         |
+  |                                          |
+  |   Waiting for brave soul to challenge   |
+  |   your Connect 4 supremacy...            |
+  |                                          |
+  |        Press 'q' to abandon ship         |
+  |                                          |
+  ========================================== [0m
+
+
+[91m>>> Abandoning ship! Returning to main menu...[0m
+[H[2J[3J[96m
+
+   _____ _____ _   _ _   _ _____ _____ _____   _  _  
+  /  __ \  _  | \ | | \ | |  ___/  __ \_   _| | || | 
+  | /  \/ | | |  \| |  \| | |__ | /  \/ | |   | || |_
+  | |   | | | | . ` | . ` |  __|| |     | |   |__   _|
+  | \__/\ \_/ / |\  | |\  | |___| \__/\_| |_    | | 
+   \____/ \___/\_| \_/\_| \_/\____/ \____/\___/    |_| 
+[0m
+[92m
+        .:*~*:._.:*~*:._.:*~*:._.:*~*:.
+     [ Multiplayer Mayhem Since 1974! ]
+        `*~*`.*~*`.*~*`.*~*`.*~*`
+[0m
+
+[96m
+  .----------------------------------------.
+  |    [ MAIN TERMINAL - SELECT OPTION ]   |
+  +========================================+
+  |                                        |
+  |  1. Spawn New Battle Arena             |
+  |  2. Hack Into Friend's Game            |
+  |  3. Challenge the Machine Overlord     |
+  |  4. Access Ancient Wisdom Files        |
+  |  5. Escape to DOS                      |
+  |                                        |
+  | [ Press key - No ENTER needed, n00b ] |
+  ---------------------------------------- [0m
+
+  [1m> Choose (1-5): [0m
+
+Enter your name: AITestPlayer
+
+Choose AI difficulty:
+1. Easy (depth 2)
+2. Medium (depth 4)  
+3. Hard (depth 6)
+
+Choice (1-3): 2
+
+Starting game against AI...
+[H[2J[3J[96m
+
+  .==========================================
+  |        *** BATTLE ARENA DEPLOYED ***    |
+  |         (Now with 73% more fun!)        |
+  +==========================================+
+  |                                          |
+  |        >>> ROOM SPAWNED! <<<            |
+  |      Secret Code: 8472015e              |
+  |                                          |
+  |  You are: [91m●[0m[96m (RED) (Hot like fire!)      |
+  |                                          |
+  |  Slide this code to your friends like   |
+  |  you're dealing cards in Vegas!         |
+  |                                          |
+  |   Waiting for brave soul to challenge   |
+  |   your Connect 4 supremacy...            |
+  |                                          |
+  |        Press 'q' to abandon ship         |
+  |                                          |
+  ========================================== [0m
+
+
+AI Player 'AI Opponent' added to the game!
+[H[2J[3J[96m
+
+   _____ _____ _   _ _   _ _____ _____ _____   _  _  
+  /  __ \  _  | \ | | \ | |  ___/  __ \_   _| | || | 
+  | /  \/ | | |  \| |  \| | |__ | /  \/ | |   | || |_
+  | |   | | | | . ` | . ` |  __|| |     | |   |__   _|
+  | \__/\ \_/ / |\  | |\  | |___| \__/\_| |_    | | 
+   \____/ \___/\_| \_/\_| \_/\____/ \____/\___/    |_| 
+[0m
+[92m
+        .:*~*:._.:*~*:._.:*~*:._.:*~*:.
+     [ Multiplayer Mayhem Since 1974! ]
+        `*~*`.*~*`.*~*`.*~*`.*~*`
+[0m
+
+
+  1   2   3   4   5   6   7
++-------------------------------+
+| · | · | · | · | · | · | · |
+|---+---+---+---+---+---+---|
+| · | · | · | · | · | · | · |
+|---+---+---+---+---+---+---|
+| · | · | · | · | · | · | · |
+|---+---+---+---+---+---+---|
+| · | · | · | · | · | · | · |
+|---+---+---+---+---+---+---|
+| · | · | · | · | · | · | · |
+|---+---+---+---+---+---+---|
+| · | · | · | · | · | · | · |
++-------------------------------+
+
+Room ID: [96m8472015e[0m
+You are: [91m●[0m RED
+
+[1m> YOUR MOVE, HOTSHOT![0m
+Drop [91m●[0m bombs with keys 1-7
+(No pressure, just your reputation on the line)
+Press 'q' to rage quit
+
+
+Room Display Analysis:
+
+--- Room 1 ---
+TestPlayer1
+[H[2J[3JCONNECT 4 - ONLINE MULTIPLAYER
+Play with friends in real-time!
+
+Creating room...
+Please wait...
+[H[2J[3J[96m
+
+  .==========================================
+  |        *** BATTLE ARENA DEPLOYED ***    |
+  |         (Now with 73% more fun!)        |
+  +==========================================+
+  |                                          |
+  |        >>> ROOM SPAWNED! <<<            |
+  |      Secret Code: d13c1199              |
+  |                                          |
+  |  You are: [91m●[0m[96m (RED) (Hot like fire!)      |
+  |                                          |
+  |  Slide this code to your friends like   |
+  |  you're dealing cards in Vegas!         |
+  |                                          |
+  |   Waiting for brave soul to challenge   |
+  |   your Connect 4 supremacy...            |
+  |                                          |
+  |        Press 'q' to abandon ship         |
+  |                                          |
+  ========================================== [0m
+
+
+----------------------------------------
+
+--- Room 2 ---
+TestPlayer2
+[H[2J[3JCONNECT 4 - ONLINE MULTIPLAYER
+Play with friends in real-time!
+
+Creating room...
+Please wait...
+[H[2J[3J[96m
+
+  .==========================================
+  |        *** BATTLE ARENA DEPLOYED ***    |
+  |         (Now with 73% more fun!)        |
+  +==========================================+
+  |                                          |
+  |        >>> ROOM SPAWNED! <<<            |
+  |      Secret Code: e816670c              |
+  |                                          |
+  |  You are: [91m●[0m[96m (RED) (Hot like fire!)      |
+  |                                          |
+  |  Slide this code to your friends like   |
+  |  you're dealing cards in Vegas!         |
+  |                                          |
+  |   Waiting for brave soul to challenge   |
+  |   your Connect 4 supremacy...            |
+  |                                          |
+  |        Press 'q' to abandon ship         |
+  |                                          |
+  ========================================== [0m
+
+
+----------------------------------------
+
+--- Room 3 ---
+TestPlayer3
+[H[2J[3JCONNECT 4 - ONLINE MULTIPLAYER
+Play with friends in real-time!
+
+Creating room...
+Please wait...
+[H[2J[3J[96m
+
+  .==========================================
+  |        *** BATTLE ARENA DEPLOYED ***    |
+  |         (Now with 73% more fun!)        |
+  +==========================================+
+  |                                          |
+  |        >>> ROOM SPAWNED! <<<            |
+  |      Secret Code: a5fddddd              |
+  |                                          |
+  |  You are: [91m●[0m[96m (RED) (Hot like fire!)      |
+  |                                          |
+  |  Slide this code to your friends like   |
+  |  you're dealing cards in Vegas!         |
+  |                                          |
+  |   Waiting for brave soul to challenge   |
+  |   your Connect 4 supremacy...            |
+  |                                          |
+  |        Press 'q' to abandon ship         |
+  |                                          |
+  ========================================== [0m
+
+
+----------------------------------------
+
+--- Room AI ---
+2
+
+Starting game against AI...
+[H[2J[3J[96m
+
+  .==========================================
+  |        *** BATTLE ARENA DEPLOYED ***    |
+  |         (Now with 73% more fun!)        |
+  +==========================================+
+  |                                          |
+  |        >>> ROOM SPAWNED! <<<            |
+  |      Secret Code: 8472015e              |
+  |                                          |
+  |  You are: [91m●[0m[96m (RED) (Hot like fire!)      |
+  |                                          |
+  |  Slide this code to your friends like   |
+  |  you're dealing cards in Vegas!         |
+  |                                          |
+  |   Waiting for brave soul to challenge   |
+  |   your Connect 4 supremacy...            |
+  |                                          |
+  |        Press 'q' to abandon ship         |
+  |                                          |
+  ========================================== [0m
+
+
+AI Player 'AI Opponent' added to the game!
+[H[2J[3J[96m
+
+   _____ _____ _   _ _   _ _____ _____ _____   _  _  
+  /  __ \  _  | \ | | \ | |  ___/  __ \_   _| | || | 
+  | /  \/ | | |  \| |  \| | |__ | /  \/ | |   | || |_
+  | |   | | | | . ` | . ` |  __|| |     | |   |__   _|
+  | \__/\ \_/ / |\  | |\  | |___| \__/\_| |_    | | 
+   \____/ \___/\_| \_/\_| \_/\____/ \____/\___/    |_| 
+[0m
+[92m
+        .:*~*:._.:*~*:._.:*~*:._.:*~*:.
+     [ Multiplayer Mayhem Since 1974! ]
+        `*~*`.*~*`.*~*`.*~*`.*~*`
+[0m
+
+
+  1   2   3   4   5   6   7
++-------------------------------+
+| · | · | · | · | · | · | · |
+|---+---+---+---+---+---+---|
+| · | · | · | · | · | · | · |
+|---+---+---+---+---+---+---|
+| · | · | · | · | · | · | · |
+|---+---+---+---+---+---+---|
+| · | · | · | · | · | · | · |
+|---+---+---+---+---+---+---|
+| · | · | · | · | · | · | · |
+|---+---+---+---+---+---+---|
+| · | · | · | · | · | · | · |
++-------------------------------+
+
+Room ID: [96m8472015e[0m
+You are: [91m●[0m RED
+
+[1m> YOUR MOVE, HOTSHOT![0m
+Drop [91m●[0m bombs with keys 1-7
+(No pressure, just your reputation on the line)
+Press 'q' to rage quit
+
+----------------------------------------

@@ -1,0 +1,209 @@
+Complete UI Test Debug Log
+==================================================
+
+All captured output:
+Welcome to Connect 4 Online!
+Enter server host (press Enter for localhost): 
+Enter server port (press Enter for 8765): 
+[H[2J[3J[96m
+
+   _____ _____ _   _ _   _ _____ _____ _____   _  _  
+  /  __ \  _  | \ | | \ | |  ___/  __ \_   _| | || | 
+  | /  \/ | | |  \| |  \| | |__ | /  \/ | |   | || |_
+  | |   | | | | . ` | . ` |  __|| |     | |   |__   _|
+  | \__/\ \_/ / |\  | |\  | |___| \__/\_| |_    | | 
+   \____/ \___/\_| \_/\_| \_/\____/ \____/\___/    |_| 
+[0m
+[92m
+        .:*~*:._.:*~*:._.:*~*:._.:*~*:.
+     [ Multiplayer Mayhem Since 1974! ]
+        `*~*`.*~*`.*~*`.*~*`.*~*`
+[0m
+
+[96m
+  .----------------------------------------.
+  |    [ MAIN TERMINAL - SELECT OPTION ]   |
+  +========================================+
+  |                                        |
+  |  1. Spawn New Battle Arena             |
+  |  2. Hack Into Friend's Game            |
+  |  3. Challenge the Machine Overlord     |
+  |  4. Access Ancient Wisdom Files        |
+  |  5. Escape to DOS                      |
+  |                                        |
+  | [ Press key - No ENTER needed, n00b ] |
+  `----------------------------------------'[0m
+
+  [1m> Choose (1-5): [0m
+Invalid choice. Please try again.
+[H[2J[3J[96m
+
+   _____ _____ _   _ _   _ _____ _____ _____   _  _  
+  /  __ \  _  | \ | | \ | |  ___/  __ \_   _| | || | 
+  | /  \/ | | |  \| |  \| | |__ | /  \/ | |   | || |_
+  | |   | | | | . ` | . ` |  __|| |     | |   |__   _|
+  | \__/\ \_/ / |\  | |\  | |___| \__/\_| |_    | | 
+   \____/ \___/\_| \_/\_| \_/\____/ \____/\___/    |_| 
+[0m
+[92m
+        .:*~*:._.:*~*:._.:*~*:._.:*~*:.
+     [ Multiplayer Mayhem Since 1974! ]
+        `*~*`.*~*`.*~*`.*~*`.*~*`
+[0m
+
+[96m
+  .----------------------------------------.
+  |    [ MAIN TERMINAL - SELECT OPTION ]   |
+  +========================================+
+  |                                        |
+  |  1. Spawn New Battle Arena             |
+  |  2. Hack Into Friend's Game            |
+  |  3. Challenge the Machine Overlord     |
+  |  4. Access Ancient Wisdom Files        |
+  |  5. Escape to DOS                      |
+  |                                        |
+  | [ Press key - No ENTER needed, n00b ] |
+  `----------------------------------------'[0m
+
+  [1m> Choose (1-5): [0m
+[H[2J[3J[96m
+
+   ╔════════════════════════════════════════════════╗
+   ║        🎯 CONNECT 4: HACKER'S MANUAL 🎯        ║
+   ╠════════════════════════════════════════════════╣
+   ║  [93mMISSION OBJECTIVE:[96m                         ║
+   ║  > Deploy 4 pieces in strategic formation     ║
+   ║  > Horizontal, Vertical, or Diagonal arrays   ║
+   ║  > Pwn your opponent before they pwn you!     ║
+   ║                                                ║
+   ║  [92mCOMBAT MODES:[96m                              ║
+   ║  ⚡ SPAWN ARENA: Create epic battlefield       ║
+   ║  🔗 HACK IN: Infiltrate friend's game         ║
+   ║  🤖 VS MACHINE: Train against AI overlords     ║
+   ║                                                ║
+   ║  [91mCONTROL MATRIX:[96m                            ║
+   ║  [1-7] → Launch piece into column warfare     ║
+   ║  [ Q ] → Emergency eject from battlefield     ║
+   ║  No ENTER key needed - we're not savages!     ║
+   ║                                                ║
+   ║  [93mNETWORK WARFARE:[96m                           ║
+   ║  📡 Share Room ID like trading crypto keys    ║
+   ║  🌐 Real-time battles across the matrix      ║
+   ║  🎭 Challenge friends... or frenemies         ║
+   ║                                                ║
+   ║  [1mPRO TIPS FROM THE UNDERGROUND:[0m[96m            ║
+   ║  • Center columns = Maximum tactical options  ║
+   ║  • Block opponent diagonals like a firewall  ║
+   ║  • Think 3 moves ahead, not 1 (n00b mistake) ║
+   ║  • AI learns from your moves - stay frosty!  ║
+   ║                                                ║
+   ║  [91m⚠️  WARNING: Highly addictive! ⚠️[96m              ║
+   ║  Side effects: Loss of sleep, urgent need    ║
+   ║  to challenge everyone, spontaneous 'GG's    ║
+   ║                                                ║
+   ╚════════════════════════════════════════════════╝
+[0m
+
+   [1m[97mPress any key to return to the mainframe...[0m
+[H[2J[3J[96m
+
+   _____ _____ _   _ _   _ _____ _____ _____   _  _  
+  /  __ \  _  | \ | | \ | |  ___/  __ \_   _| | || | 
+  | /  \/ | | |  \| |  \| | |__ | /  \/ | |   | || |_
+  | |   | | | | . ` | . ` |  __|| |     | |   |__   _|
+  | \__/\ \_/ / |\  | |\  | |___| \__/\_| |_    | | 
+   \____/ \___/\_| \_/\_| \_/\____/ \____/\___/    |_| 
+[0m
+[92m
+        .:*~*:._.:*~*:._.:*~*:._.:*~*:.
+     [ Multiplayer Mayhem Since 1974! ]
+        `*~*`.*~*`.*~*`.*~*`.*~*`
+[0m
+
+[96m
+  .----------------------------------------.
+  |    [ MAIN TERMINAL - SELECT OPTION ]   |
+  +========================================+
+  |                                        |
+  |  1. Spawn New Battle Arena             |
+  |  2. Hack Into Friend's Game            |
+  |  3. Challenge the Machine Overlord     |
+  |  4. Access Ancient Wisdom Files        |
+  |  5. Escape to DOS                      |
+  |                                        |
+  | [ Press key - No ENTER needed, n00b ] |
+  `----------------------------------------'[0m
+
+  [1m> Choose (1-5): [0m
+
+Enter your name: UITestPlayer
+[H[2J[3JCONNECT 4 - ONLINE MULTIPLAYER
+Play with friends in real-time!
+
+Creating room...
+Please wait...
+[H[2J[3J[96m
+
+  .==========================================.
+  |        *** BATTLE ARENA DEPLOYED ***    |
+  |         (Now with 73% more fun!)        |
+  +==========================================+
+  |                                          |
+  |        >>> ROOM SPAWNED! <<<            |
+  |      Secret Code: 61717331              |
+  |                                          |
+  |  You are: [91mO[0m[96m (RED) (Hot like fire!)      |
+  |                                          |
+  |  Slide this code to your friends like   |
+  |  you're dealing cards in Vegas!         |
+  |                                          |
+  |   Waiting for brave soul to challenge   |
+  |   your Connect 4 supremacy...            |
+  |                                          |
+  |        Press 'q' to abandon ship         |
+  |                                          |
+  `=========================================='[0m
+
+
+[91m>>> Abandoning ship! Returning to main menu...[0m
+[H[2J[3J[96m
+
+   _____ _____ _   _ _   _ _____ _____ _____   _  _  
+  /  __ \  _  | \ | | \ | |  ___/  __ \_   _| | || | 
+  | /  \/ | | |  \| |  \| | |__ | /  \/ | |   | || |_
+  | |   | | | | . ` | . ` |  __|| |     | |   |__   _|
+  | \__/\ \_/ / |\  | |\  | |___| \__/\_| |_    | | 
+   \____/ \___/\_| \_/\_| \_/\____/ \____/\___/    |_| 
+[0m
+[92m
+        .:*~*:._.:*~*:._.:*~*:._.:*~*:.
+     [ Multiplayer Mayhem Since 1974! ]
+        `*~*`.*~*`.*~*`.*~*`.*~*`
+[0m
+
+[96m
+  .----------------------------------------.
+  |    [ MAIN TERMINAL - SELECT OPTION ]   |
+  +========================================+
+  |                                        |
+  |  1. Spawn New Battle Arena             |
+  |  2. Hack Into Friend's Game            |
+  |  3. Challenge the Machine Overlord     |
+  |  4. Access Ancient Wisdom Files        |
+  |  5. Escape to DOS                      |
+  |                                        |
+  | [ Press key - No ENTER needed, n00b ] |
+  `----------------------------------------'[0m
+
+  [1m> Choose (1-5): [0m
+
+Test Results:
+
+Main Menu Display: FAILED
+  - Game banner not found
+
+Invalid Input Handling: PASSED
+
+Help Menu Navigation: PASSED
+
+Room Creation Flow: PASSED

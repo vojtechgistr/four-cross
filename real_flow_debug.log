@@ -1,0 +1,68 @@
+Real User Flow Simulation Debug Log
+==================================================
+
+Complete captured output:
+Connect 4 Online - Starting Game...
+Welcome to Connect 4 Online!
+Enter server host (press Enter for localhost): 
+Enter server port (press Enter for 8765): 
+[H[2J[3J[96m
+
+   _____ _____ _   _ _   _ _____ _____ _____   _  _  
+  /  __ \  _  | \ | | \ | |  ___/  __ \_   _| | || | 
+  | /  \/ | | |  \| |  \| | |__ | /  \/ | |   | || |_
+  | |   | | | | . ` | . ` |  __|| |     | |   |__   _|
+  | \__/\ \_/ / |\  | |\  | |___| \__/\_| |_    | | 
+   \____/ \___/\_| \_/\_| \_/\____/ \____/\___/    |_| 
+[0m
+[92m
+        .:*~*:._.:*~*:._.:*~*:._.:*~*:.
+     [ Multiplayer Mayhem Since 1974! ]
+        `*~*`.*~*`.*~*`.*~*`.*~*`
+[0m
+
+[96m
+  .----------------------------------------.
+  |    [ MAIN TERMINAL - SELECT OPTION ]   |
+  +========================================+
+  |                                        |
+  |  1. Spawn New Battle Arena             |
+  |  2. Hack Into Friend's Game            |
+  |  3. Challenge the Machine Overlord     |
+  |  4. Access Ancient Wisdom Files        |
+  |  5. Escape to DOS                      |
+  |                                        |
+  | [ Press key - No ENTER needed, n00b ] |
+  ---------------------------------------- [0m
+
+  [1m> Choose (1-5): [0m
+
+Enter your name: TestUser
+
+CONNECT 4 - ONLINE MULTIPLAYER
+Play with friends in real-time!
+
+Creating room...
+Please wait...
+[H[2J[3J[96m
+
+  .==========================================
+  |        *** BATTLE ARENA DEPLOYED ***    |
+  |         (Now with 73% more fun!)        |
+  +==========================================+
+  |                                          |
+  |        >>> ROOM SPAWNED! <<<            |
+  |      Secret Code: 87491be7              |
+  |                                          |
+  |  You are: RED (Hot like fire!)         |
+  |                                          |
+  |  Slide this code to your friends like   |
+  |  you're dealing cards in Vegas!         |
+  |                                          |
+  |   Waiting for brave soul to challenge   |
+  |   your Connect 4 supremacy...            |
+  |                                          |
+  |        Press 'q' to abandon ship         |
+  |                                          |
+  ========================================== [0m
+
