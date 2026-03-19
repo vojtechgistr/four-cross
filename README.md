@@ -14,6 +14,36 @@ A multiplayer Connect 4 game that you can play with friends across the internet!
 
 ## Installation
 
+### 🚀 Super Easy Way (Recommended - Auto-Installer)
+
+**No manual setup required!** The game automatically installs everything you need:
+
+**Linux/Mac:**
+```bash
+./play.sh
+```
+
+**Windows:**
+```batch
+play.bat
+```
+
+The installer will:
+- ✅ Detect your operating system
+- ✅ Install Python 3.7+ (if missing)
+- ✅ Install pip (if missing) 
+- ✅ Create a virtual environment
+- ✅ Install all required dependencies
+- ✅ Launch the game automatically
+
+**Supported Platforms:**
+- 🐧 Linux (Ubuntu, Debian, CentOS, Fedora, Arch)
+- 🍎 macOS (with Homebrew auto-install)
+- 🪟 Windows (requires manual Python install)
+
+### 📋 Manual Installation (Advanced Users)
+
+If you prefer manual setup:
 1. Make sure you have Python 3.7+ installed
 2. Install dependencies:
 ```bash
@@ -22,16 +52,15 @@ pip install -r requirements.txt
 
 ## Quick Start
 
-### 🚀 Easy Way (Recommended - Auto-Start)
+### 🚀 Launch the Game
 
 1. Just run the launcher:
-```bash
-./play.sh
-```
+   - **Linux/Mac:** `./play.sh`
+   - **Windows:** `play.bat`
 2. Press Enter (or choose option 2) for client mode
 3. Choose "Create a new game room" - **server starts automatically!**
 4. Share the Room ID with your friend
-5. Your friend runs `./play.sh`, chooses "Join existing room", enters your Room ID
+5. Your friend runs the launcher, chooses "Join existing room", enters your Room ID
 
 ### 📋 Manual Way (Advanced Users)
 
@@ -107,6 +136,8 @@ Deploy the server on a cloud service (AWS, DigitalOcean, etc.) and both players 
 - `connect4_game.py` - Core game logic and AI implementation
 - `connect4_server.py` - WebSocket server for multiplayer functionality  
 - `connect4_client.py` - Terminal client with UI and networking
+- `play.sh` - Auto-installer & launcher for Linux/Mac
+- `play.bat` - Auto-installer & launcher for Windows
 - `requirements.txt` - Python dependencies
 - `README.md` - This file
 

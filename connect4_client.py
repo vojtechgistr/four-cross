@@ -12,6 +12,8 @@ import subprocess
 import time
 import socket
 import shutil
+import urllib.request
+import urllib.error
 
 class Colors:
     RED = '\033[91m'
@@ -73,6 +75,43 @@ class Connect4Client:
                 return result == 0
         except:
             return False
+    
+    def get_lan_ip(self) -> Optional[str]:
+        """Best-effort LAN IP discovery."""
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            s.connect(("8.8.8.8", 80))
+            ip = s.getsockname()[0]
+            s.close()
+            return ip
+        except:
+            return None
+    
+    def get_public_host(self, timeout: float = 1.5) -> Optional[str]:
+        """Determine public hostname/IP; respects C4_PUBLIC_HOST env var."""
+        env = os.environ.get("C4_PUBLIC_HOST")
+        if env:
+            return env.strip()
+        try:
+            return urllib.request.urlopen("https://api.ipify.org", timeout=timeout).read().decode().strip()
+        except:
+            try:
+                return urllib.request.urlopen("https://ifconfig.me/ip", timeout=timeout).read().decode().strip()
+            except:
+                return None
+    
+    def _format_ws_uri(self, host: str, port: int) -> str:
+        if ":" in host and not host.startswith("["):
+            host = f"[{host}]"
+        return f"ws://{host}:{port}"
+    
+    def _box_line(self, text: str) -> str:
+        max_len = 40 - 6  # content width minus left padding used in box
+        if len(text) > max_len:
+            text = text[:max_len]
+        padding = 40 - len(text) - 6
+        padding_spaces = " " * padding if padding > 0 else ""
+        return f"  |      {text}{padding_spaces} |"
     
     def start_server_if_needed(self) -> bool:
         """Start server if it's not already running"""
@@ -282,6 +321,12 @@ class Connect4Client:
         self.print_controls()
     
     async def connect_to_server(self) -> bool:
+        # Ensure server is running locally if host looks like localhost
+        if self.server_host in ("localhost", "127.0.0.1", "::1") and not self.is_server_running():
+            # Attempt to auto-start the server in background
+            if not self.start_server_if_needed():
+                os.system('echo "Failed to start server automatically."')
+                return False
         try:
             uri = f"ws://{self.server_host}:{self.server_port}"
             self.websocket = await websockets.connect(uri)
@@ -336,6 +381,15 @@ class Connect4Client:
             room_id_padding = 40 - len(room_id_text) - 6  # 6 for "      " prefix
             padding_spaces = " " * room_id_padding if room_id_padding > 0 else ""
             os.system(f'echo "  |      {room_id_text}{padding_spaces} |"')
+            os.system('echo "  |                                          |"')
+            
+            # Connection info lines
+            lan_host = self.get_lan_ip() or self.server_host
+            public_host = self.get_public_host()
+            lan_uri = self._format_ws_uri(lan_host, self.server_port)
+            pub_uri = self._format_ws_uri(public_host, self.server_port) if public_host else "Unavailable"
+            os.system(f'echo "{self._box_line(f"Local: {lan_uri}")}"')
+            os.system(f'echo "{self._box_line(f"Public: {pub_uri}")}"')
             os.system('echo "  |                                          |"')
             
             # Format player line
@@ -635,7 +689,7 @@ class Connect4Client:
                     await self.ai_game_flow()
                 elif choice == '4':
                     self.show_help()
-                elif choice == '5':
+                elif choice == '5' or choice.lower() == 'q':
                     break
                 else:
                     os.system('echo "Invalid choice. Please try again."')

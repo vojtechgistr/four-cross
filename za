@@ -1,0 +1,92 @@
+@echo off
+:: Connect 4 Online - Windows Auto Installer & Launcher
+:: Automatically installs dependencies on Windows
+
+setlocal EnableDelayedExpansion
+
+echo.
+echo 🎮 Connect 4 Online - Auto Setup ^& Launch
+echo =================================================
+
+:: Check if Python is installed
+echo 🔍 Checking Python installation...
+
+python --version >nul 2>&1
+if !errorlevel! equ 0 (
+    set PYTHON_CMD=python
+) else (
+    python3 --version >nul 2>&1
+    if !errorlevel! equ 0 (
+        set PYTHON_CMD=python3
+    ) else (
+        echo ❌ Python not found. Please install Python 3.7+ from https://python.org/downloads/
+        echo Make sure to check "Add Python to PATH" during installation.
+        pause
+        exit /b 1
+    )
+)
+
+:: Check if it's Python 3.7+
+%PYTHON_CMD% -c "import sys; exit(0 if sys.version_info >= (3,7) else 1)" >nul 2>&1
+if !errorlevel! neq 0 (
+    echo ❌ Python 3.7+ required. Please install from https://python.org/downloads/
+    pause
+    exit /b 1
+)
+
+echo ✅ Found Python
+%PYTHON_CMD% --version
+
+:: Check if virtual environment exists
+if not exist "connect4_env" (
+    echo 🏗️  Creating virtual environment...
+    %PYTHON_CMD% -m venv connect4_env
+    if !errorlevel! neq 0 (
+        echo ❌ Failed to create virtual environment
+        pause
+        exit /b 1
+    )
+)
+
+:: Activate virtual environment
+echo 🔌 Activating virtual environment...
+call connect4_env\Scripts\activate.bat
+if !errorlevel! neq 0 (
+    echo ❌ Failed to activate virtual environment
+    pause
+    exit /b 1
+)
+
+:: Upgrade pip
+echo ⬆️  Upgrading pip...
+python -m pip install --upgrade pip >nul
+
+:: Install requirements
+if exist "requirements.txt" (
+    echo 📋 Installing Python dependencies...
+    python -m pip install -r requirements.txt
+) else (
+    echo 📋 Installing required dependencies...
+    python -m pip install "websockets>=11.0.0"
+)
+
+if !errorlevel! neq 0 (
+    echo ❌ Failed to install dependencies
+    pause
+    exit /b 1
+)
+
+echo ✅ All dependencies installed successfully!
+echo =================================================
+echo 🚀 Launching Connect 4 Online...
+echo.
+
+:: Launch the game
+python connect4_client.py
+
+:: Keep window open if there's an error
+if !errorlevel! neq 0 (
+    echo.
+    echo ❌ Game exited with error
+    pause
+)

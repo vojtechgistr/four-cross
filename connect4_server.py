@@ -6,7 +6,9 @@ import logging
 from typing import Dict, Set, Optional, Any
 from connect4_game import Connect4Game, Player, Connect4AI
 
-logging.basicConfig(level=logging.INFO)
+# Disable logging for cleaner output
+logging.basicConfig(level=logging.CRITICAL)
+logging.getLogger('websockets').setLevel(logging.CRITICAL)
 logger = logging.getLogger(__name__)
 
 class GameRoom:
@@ -92,7 +94,7 @@ class Connect4Server:
     def create_room(self) -> str:
         room_id = str(uuid.uuid4())[:8]
         self.rooms[room_id] = GameRoom(room_id)
-        logger.info(f"Created room: {room_id}")
+        # logger.info(f"Created room: {room_id}")
         return room_id
     
     def get_room(self, room_id: str) -> Optional[GameRoom]:
@@ -100,7 +102,7 @@ class Connect4Server:
     
     async def handle_client(self, websocket: Any, *args):
         player_id = str(uuid.uuid4())
-        logger.info(f"New client connected: {player_id}")
+        # logger.info(f"New client connected: {player_id}")
         
         try:
             async for message in websocket:
@@ -114,14 +116,15 @@ class Connect4Server:
                     }))
                 except Exception as e:
                     import traceback
-                    logger.error(f"Error handling message: {e}")
-                    logger.error(f"Traceback: {traceback.format_exc()}")
+                    # logger.error(f"Error handling message: {e}")
+                    # logger.error(f"Traceback: {traceback.format_exc()}")
                     await websocket.send(json.dumps({
                         "type": "error", 
                         "message": "Internal server error"
                     }))
         except websockets.exceptions.ConnectionClosed:
-            logger.info(f"Client disconnected: {player_id}")
+            # logger.info(f"Client disconnected: {player_id}")
+            pass
         finally:
             await self.cleanup_player(player_id)
     
@@ -300,12 +303,12 @@ class Connect4Server:
                 
                 if len(room.players) == 0 and not room.ai_player:
                     del self.rooms[room_id]
-                    logger.info(f"Removed empty room: {room_id}")
+                    # logger.info(f"Removed empty room: {room_id}")
             
             del self.player_rooms[player_id]
     
     async def start_server(self):
-        logger.info(f"Starting Connect 4 server on {self.host}:{self.port}")
+        # logger.info(f"Starting Connect 4 server on {self.host}:{self.port}")
         async with websockets.serve(self.handle_client, self.host, self.port):
             await asyncio.Future()
 
@@ -314,7 +317,8 @@ def main():
     try:
         asyncio.run(server.start_server())
     except KeyboardInterrupt:
-        logger.info("Server shutting down...")
+        # logger.info("Server shutting down...")
+        pass
 
 if __name__ == "__main__":
     main()
