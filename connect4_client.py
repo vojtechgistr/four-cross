@@ -12,6 +12,8 @@ import subprocess
 import time
 import socket
 import shutil
+import platform
+import re
 import urllib.request
 import urllib.error
 
@@ -45,6 +47,7 @@ class Connect4Client:
         self.running = True
         self.displaying_room = False
         self.winning_positions: list[tuple[int, int]] = []
+        self.tunnel_process: Optional[subprocess.Popen] = None
         
         # Don't mess with terminal settings - causes display issues
         try:
@@ -54,11 +57,13 @@ class Connect4Client:
         signal.signal(signal.SIGINT, self.signal_handler)
     
     def signal_handler(self, signum, frame):
+        self.stop_tunnel()
         self.cleanup_terminal()
         self.running = False
         sys.exit(0)
     
     def cleanup_terminal(self):
+        self.stop_tunnel()
         try:
             if self.old_settings is not None:
                 termios.tcsetattr(sys.stdin, termios.TCSADRAIN, self.old_settings)
@@ -104,6 +109,126 @@ class Connect4Client:
         if ":" in host and not host.startswith("["):
             host = f"[{host}]"
         return f"ws://{host}:{port}"
+    
+    def _tunnel_dir(self) -> str:
+        return os.path.join(os.path.expanduser("~"), ".local", "bin")
+    
+    def _get_cloudflared(self) -> Optional[str]:
+        """Find or download cloudflared binary (Linux only)."""
+        path = os.path.join(self._tunnel_dir(), "cloudflared")
+        if os.path.isfile(path) and os.access(path, os.X_OK):
+            return path
+        if shutil.which("cloudflared"):
+            return shutil.which("cloudflared")
+        
+        arch_map = {"x86_64": "amd64", "aarch64": "arm64", "armv7l": "arm"}
+        arch = arch_map.get(platform.machine())
+        if not arch:
+            return None
+        
+        os.makedirs(self._tunnel_dir(), exist_ok=True)
+        os.system(f'echo "{Colors.BLUE}Downloading secret tunnel tech (one-time hack)...{Colors.END}"')
+        try:
+            url = f"https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-{arch}"
+            urllib.request.urlretrieve(url, path)
+            os.chmod(path, 0o755)
+            return path
+        except Exception:
+            return None
+    
+    def _get_bore(self) -> Optional[str]:
+        """Find or download bore binary (Linux only)."""
+        path = os.path.join(self._tunnel_dir(), "bore")
+        if os.path.isfile(path) and os.access(path, os.X_OK):
+            return path
+        if os.path.isfile("/tmp/bore") and os.access("/tmp/bore", os.X_OK):
+            return "/tmp/bore"
+        
+        arch_map = {
+            "x86_64": "x86_64-unknown-linux-musl",
+            "aarch64": "aarch64-unknown-linux-musl",
+            "armv7l": "armv7-unknown-linux-musleabihf",
+        }
+        bore_arch = arch_map.get(platform.machine())
+        if not bore_arch:
+            return None
+        
+        os.makedirs(self._tunnel_dir(), exist_ok=True)
+        os.system(f'echo "{Colors.BLUE}Downloading backup wormhole generator...{Colors.END}"')
+        try:
+            import tarfile, io
+            url = f"https://github.com/ekzhang/bore/releases/download/v0.6.0/bore-v0.6.0-{bore_arch}.tar.gz"
+            response = urllib.request.urlopen(url, timeout=15)
+            with tarfile.open(fileobj=io.BytesIO(response.read()), mode='r:gz') as tar:
+                tar.extractall(path=self._tunnel_dir())
+            if os.path.isfile(path) and os.access(path, os.X_OK):
+                return path
+        except Exception:
+            pass
+        return None
+    
+    def start_tunnel(self) -> Optional[str]:
+        """Start public tunnel for remote access. Returns public URI or None."""
+        if platform.system() != "Linux":
+            return None
+        
+        # Try cloudflared first
+        cf_bin = self._get_cloudflared()
+        if cf_bin:
+            os.system(f'echo "{Colors.BLUE}Opening wormhole to the internet...{Colors.END}"')
+            log_path = "/tmp/cloudflared_connect4.log"
+            self.tunnel_process = subprocess.Popen(
+                [cf_bin, "tunnel", "--url", f"http://localhost:{self.server_port}"],
+                stdout=open(log_path, "w"),
+                stderr=subprocess.STDOUT,
+            )
+            for _ in range(15):
+                time.sleep(1)
+                try:
+                    with open(log_path) as f:
+                        content = f.read()
+                    match = re.search(r'https://[a-z0-9-]+\.trycloudflare\.com', content)
+                    if match:
+                        uri = match.group(0).replace("https://", "wss://")
+                        os.system(f'echo "{Colors.GREEN}Wormhole active! Your arena is now worldwide!{Colors.END}"')
+                        return uri
+                except Exception:
+                    pass
+            self.tunnel_process.kill()
+            self.tunnel_process = None
+        
+        # Fall back to bore
+        bore_bin = self._get_bore()
+        if bore_bin:
+            os.system(f'echo "{Colors.BLUE}Plan A failed... activating backup wormhole...{Colors.END}"')
+            log_path = "/tmp/bore_connect4.log"
+            self.tunnel_process = subprocess.Popen(
+                [bore_bin, "local", str(self.server_port), "--to", "bore.pub"],
+                stdout=open(log_path, "w"),
+                stderr=subprocess.STDOUT,
+            )
+            for _ in range(10):
+                time.sleep(0.5)
+                try:
+                    with open(log_path) as f:
+                        content = f.read()
+                    match = re.search(r'listening at\s+(\S+)', content)
+                    if match:
+                        uri = f"ws://{match.group(1)}"
+                        os.system(f'echo "{Colors.GREEN}Backup wormhole online! Your arena is now worldwide!{Colors.END}"')
+                        return uri
+                except Exception:
+                    pass
+            self.tunnel_process.kill()
+            self.tunnel_process = None
+        
+        os.system(f'echo "{Colors.YELLOW}All wormholes collapsed! LAN-only mode (same network only).{Colors.END}"')
+        return None
+    
+    def stop_tunnel(self):
+        if self.tunnel_process:
+            self.tunnel_process.kill()
+            self.tunnel_process = None
     
     def _box_line(self, text: str) -> str:
         max_len = 40 - 6  # content width minus left padding used in box
@@ -328,7 +453,13 @@ class Connect4Client:
                 os.system('echo "Failed to start server automatically."')
                 return False
         try:
-            uri = f"ws://{self.server_host}:{self.server_port}"
+            # Support full WebSocket URIs (e.g. wss://x.trycloudflare.com)
+            if self.server_host.startswith(("ws://", "wss://")):
+                uri = self.server_host
+            elif ".trycloudflare.com" in self.server_host:
+                uri = f"wss://{self.server_host}"
+            else:
+                uri = f"ws://{self.server_host}:{self.server_port}"
             self.websocket = await websockets.connect(uri)
             return True
         except Exception as e:
@@ -385,11 +516,29 @@ class Connect4Client:
             
             # Connection info lines
             lan_host = self.get_lan_ip() or self.server_host
-            public_host = self.get_public_host()
             lan_uri = self._format_ws_uri(lan_host, self.server_port)
-            pub_uri = self._format_ws_uri(public_host, self.server_port) if public_host else "Unavailable"
             os.system(f'echo "{self._box_line(f"Local: {lan_uri}")}"')
-            os.system(f'echo "{self._box_line(f"Public: {pub_uri}")}"')
+
+            # Public URI: prefer C4_PUBLIC_URI (tunnel), fall back to IP detection
+            pub_uri = os.environ.get("C4_PUBLIC_URI", "").strip()
+            if not pub_uri:
+                public_host = self.get_public_host()
+                if public_host:
+                    public_port = self.server_port
+                    if ':' in public_host:
+                        host_part, port_str = public_host.rsplit(':', 1)
+                        try:
+                            public_port = int(port_str)
+                            public_host = host_part
+                        except ValueError:
+                            pass
+                    pub_uri = self._format_ws_uri(public_host, public_port)
+
+            pub_label = f"Public: {pub_uri}" if pub_uri else "Public: Unavailable"
+            if len(pub_label) <= 34:
+                os.system(f'echo "{self._box_line(pub_label)}"')
+            else:
+                os.system(f'echo "{self._box_line("Public (see below)")}"')
             os.system('echo "  |                                          |"')
             
             # Format player line
@@ -407,6 +556,9 @@ class Connect4Client:
             os.system('echo "  |        Press \'q\' to abandon ship         |"')
             os.system('echo "  |                                          |"')
             os.system(f'echo "  ========================================== {Colors.END}"')
+            # Show full public URI below box if too long for the box
+            if pub_uri and len(f"Public: {pub_uri}") > 34:
+                os.system(f'echo "  {Colors.GREEN}Public: {pub_uri}{Colors.END}"')
             os.system('echo ""')
             
         elif message_type == "room_joined":
@@ -509,6 +661,13 @@ class Connect4Client:
         
         return self.get_immediate_input(f"  {Colors.BOLD}> Choose (1-5): {Colors.END}")
     
+    def prompt_name(self) -> str:
+        while True:
+            name = input("\nEnter your name: ").strip()
+            if name:
+                return name
+            os.system(f'echo "{Colors.RED}Name cannot be empty.{Colors.END}"')
+    
     def show_help(self):
         self.clear_screen()
         
@@ -556,44 +715,68 @@ class Connect4Client:
         self.get_char()
     
     async def create_room_flow(self):
-        player_name = input("\nEnter your name: ") or "Player"
+        player_name = self.prompt_name()
         
         if not await self.connect_to_server():
             input("Press Enter to continue...")
             return
+        
+        # Start tunnel for public access (only when hosting)
+        tunnel_uri = self.start_tunnel()
+        if tunnel_uri:
+            os.environ["C4_PUBLIC_URI"] = tunnel_uri
         
         await self.send_message({
             "type": "create_room",
             "player_name": player_name
         })
         
-        os.system('echo ""')
-        os.system('echo "CONNECT 4 - ONLINE MULTIPLAYER"')
-        os.system('echo "Play with friends in real-time!"')
-        os.system('echo ""')
-        os.system('echo "Creating room..."')
-        os.system('echo "Please wait..."')
-        
         await self.game_loop()
     
     async def join_room_flow(self):
-        room_id = input("\nEnter Room ID: ")
-        player_name = input("Enter your name: ") or "Player"
-        
         if not await self.connect_to_server():
             input("Press Enter to continue...")
             return
-        
+
+        # Fetch and display available rooms
+        await self.send_message({"type": "list_rooms"})
+        try:
+            response = json.loads(await asyncio.wait_for(self.websocket.recv(), timeout=5))
+        except Exception:
+            response = {"rooms": []}
+
+        rooms = response.get("rooms", [])
+        if rooms:
+            os.system(f'echo "\n{Colors.CYAN}Available rooms:{Colors.END}"')
+            for i, room in enumerate(rooms, 1):
+                os.system(f'echo "  {Colors.GREEN}{i}. {room["room_id"]}  (host: {room["host"]}){Colors.END}"')
+            os.system(f'echo "\n  Or enter a Room ID manually."')
+            choice = input("\nSelect room # or enter Room ID: ").strip()
+            if choice.isdigit() and 1 <= int(choice) <= len(rooms):
+                room_id = rooms[int(choice) - 1]["room_id"]
+            else:
+                room_id = choice
+        else:
+            os.system(f'echo "\n{Colors.YELLOW}No open rooms found.{Colors.END}"')
+            room_id = input("Enter Room ID: ").strip()
+
+        if not room_id:
+            if self.websocket:
+                await self.websocket.close()
+            return
+
+        player_name = self.prompt_name()
+
         await self.send_message({
             "type": "join_room",
             "room_id": room_id,
             "player_name": player_name
         })
-        
+
         await self.game_loop()
     
     async def ai_game_flow(self):
-        player_name = input("\nEnter your name: ") or "Player"
+        player_name = self.prompt_name()
         
         os.system('echo ""')
         os.system('echo "Choose AI difficulty:"')
@@ -710,15 +893,19 @@ def main():
     except ValueError:
         default_port = 8765
     
-    host = input(f"Enter server host (press Enter for {default_host}): ").strip()
+    host = input(f"Enter server host or tunnel URL (press Enter for {default_host}): ").strip()
     if not host:
         host = default_host
     
-    port_input = input(f"Enter server port (press Enter for {default_port}): ").strip()
-    try:
-        port = int(port_input) if port_input else default_port
-    except ValueError:
+    # Skip port prompt if a full URI or tunnel domain was entered
+    if host.startswith(("ws://", "wss://")) or ".trycloudflare.com" in host:
         port = default_port
+    else:
+        port_input = input(f"Enter server port (press Enter for {default_port}): ").strip()
+        try:
+            port = int(port_input) if port_input else default_port
+        except ValueError:
+            port = default_port
     
     client = Connect4Client(host, port)
     try:

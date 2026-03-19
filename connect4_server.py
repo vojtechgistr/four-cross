@@ -146,6 +146,21 @@ class Connect4Server:
                 "color": room.player_colors[player_id].name.lower()
             }))
         
+        elif message_type == "list_rooms":
+            waiting_rooms = []
+            for rid, room in self.rooms.items():
+                player_count = len(room.players) + (1 if room.ai_player else 0)
+                if player_count < 2:
+                    host_name = next(iter(room.player_names.values()), "Unknown")
+                    waiting_rooms.append({
+                        "room_id": rid,
+                        "host": host_name,
+                    })
+            await websocket.send(json.dumps({
+                "type": "room_list",
+                "rooms": waiting_rooms
+            }))
+        
         elif message_type == "join_room":
             room_id = data.get("room_id")
             player_name = data.get("player_name", "Player")
